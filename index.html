@@ -1055,7 +1055,7 @@
     breakables.forEach(b => { b.merlons.forEach(m => events.push({ t: m.at, type: 'chip', pos: new THREE.Vector3(b.x, b.h, b.z + .5) })); events.push({ t: b.start, type: 'collapse', b }); });
     for (const t of [40.6, 41.9, 43.4, 45.2, 47.6]) events.push({ t, type: 'bell' });
     for (let t = 40; t < 66; t += .5) { const k = Math.round((t - 40) * 2) % 8; if ([0, 2, 3, 5].includes(k)) events.push({ t, type: 'drum', accent: k === 0 }); }
-    for (const t of [39.6, 55.2]) events.push({ t, type: 'horn' });
+    for (const t of [55.2]) events.push({ t, type: 'horn' });
     events.sort((a, b) => a.t - b.t);
     const ballGeo = new THREE.SphereGeometry(.24, 14, 10);
     const balls = Array.from({ length: 10 }, () => { const m = mesh(ballGeo, M('#5d5a54', { roughness: .8 }), scene); m.visible = false; return m; });
